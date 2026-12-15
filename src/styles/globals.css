@@ -1,23 +1,43 @@
-/* Seerweb — tokens from the Seerweb brand: deep indigo ground, the logo's
-   cyan (#48C7EC) and purple (#62518F), and cool violet-tinted glass. */
+/* Seerweb — light theme: white and soft-tint grounds, navy ink, and the logo's
+   cyan (#48C7EC) and purple (#62518F) as accents. */
 :root {
-  --ground: #141036;
-  --ground-deep: #070615;
-  --ink: #ffffff;
-  --ink-soft: rgba(255, 255, 255, 0.74);
-  --ink-faint: rgba(255, 255, 255, 0.5);
-  --ink-ghost: rgba(255, 255, 255, 0.2);
+  --ground: #ffffff;
+  --ground-deep: #f5f8fc;
+  --ink: #0c0c1f;
+  --ink-soft: #3f4459;
+  --ink-faint: #5d6278;
+  --ink-ghost: rgba(12, 12, 31, 0.2);
 
   --cyan: #48c7ec;
-  --cyan-deep: #007aa8; /* darker cyan so white button text stays readable */
+  --cyan-deep: #007aa8; /* darker cyan: readable as text on white and behind white text */
+  --cyan-text: #0079a8;
   --violet: #62518f;
   --violet-lit: #a797e0;
 
-  /* cool glass — a neutral grey tint reads pasted-on over this footage */
-  --glass: rgba(24, 20, 58, 0.42);
-  --glass-strong: rgba(14, 12, 38, 0.62);
-  --hair: rgba(255, 255, 255, 0.14);
-  --hair-soft: rgba(255, 255, 255, 0.08);
+  /* light glass and cards */
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --hair: rgba(12, 12, 31, 0.12);
+  --hair-soft: rgba(12, 12, 31, 0.07);
+  --shadow: 0 14px 40px rgba(12, 12, 31, 0.08);
+  --shadow-lift: 0 22px 54px rgba(12, 12, 31, 0.13);
+
+  /* surfaces that change with the theme */
+  --card: #ffffff;
+  --card-solid: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --tint-bg:
+    radial-gradient(900px 480px at 85% 0%, rgba(98, 81, 143, 0.08), transparent 70%),
+    radial-gradient(700px 420px at 0% 100%, rgba(0, 174, 228, 0.07), transparent 70%),
+    #f5f8fc;
+  --hero-bg: linear-gradient(165deg, #ffffff 0%, #f5f8fc 70%);
+  --em: linear-gradient(96deg, var(--cyan-deep) 0%, var(--violet) 100%);
+  --pressed: linear-gradient(100deg, #e9f7fc, #f0edf9);
+  --stat-alt: linear-gradient(150deg, #edf8fd, #f1eefa);
+  --watermark: rgba(12, 12, 31, 0.045);
+  --rule: rgba(12, 12, 31, 0.05);
+  --field: #ffffff;
+  color-scheme: light;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(18px, 2.6vw, 44px);
@@ -25,6 +45,40 @@
   --font-display: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-italic: 'Instrument Serif', Georgia, serif;
+}
+
+/* Dark theme — the original Seerweb night palette, switched on from the header. */
+:root[data-theme='dark'] {
+  --ground: #070615;
+  --ground-deep: #0a0920;
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.76);
+  --ink-faint: rgba(255, 255, 255, 0.56);
+  --ink-ghost: rgba(255, 255, 255, 0.2);
+  --cyan-text: #48c7ec;
+
+  --glass: rgba(24, 20, 58, 0.42);
+  --glass-strong: rgba(14, 12, 38, 0.78);
+  --hair: rgba(255, 255, 255, 0.14);
+  --hair-soft: rgba(255, 255, 255, 0.08);
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 22px 54px rgba(0, 0, 0, 0.45);
+
+  --card: rgba(24, 20, 58, 0.55);
+  --card-solid: #12102c;
+  --nav-bg: rgba(7, 6, 21, 0.84);
+  --tint-bg:
+    radial-gradient(900px 480px at 85% 0%, rgba(98, 81, 143, 0.22), transparent 70%),
+    radial-gradient(700px 420px at 0% 100%, rgba(0, 174, 228, 0.1), transparent 70%),
+    #0a0920;
+  --hero-bg: linear-gradient(165deg, #141036 0%, #070615 70%);
+  --em: linear-gradient(96deg, #48c7ec 0%, #a797e0 100%);
+  --pressed: linear-gradient(100deg, rgba(0, 122, 168, 0.25), rgba(98, 81, 143, 0.25));
+  --stat-alt: linear-gradient(150deg, rgba(98, 81, 143, 0.5), rgba(18, 16, 46, 0.5));
+  --watermark: rgba(255, 255, 255, 0.055);
+  --rule: rgba(255, 255, 255, 0.055);
+  --field: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
 }
 
 *,
@@ -37,8 +91,9 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
   min-height: 100svh;
-  background: var(--ground-deep);
+  background: var(--ground);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -55,7 +110,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 a { color: inherit; text-decoration: none; }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--cyan-deep);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -67,8 +122,8 @@ a { color: inherit; text-decoration: none; }
   z-index: 100;
   padding: 10px 16px;
   border-radius: 999px;
-  background: #fff;
-  color: #0c0c1f;
+  background: var(--ink);
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
 }
@@ -90,20 +145,21 @@ a { color: inherit; text-decoration: none; }
 
 .btn--light {
   padding: 0.72em 1.35em;
-  background: #fff;
-  color: #0c0c1f;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--hair);
+  background: var(--card-solid);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(12, 12, 31, 0.06);
 }
-.btn--light:hover { transform: translateY(-1px); background: #eaf8fd; }
+.btn--light:hover { transform: translateY(-1px); border-color: rgba(0, 122, 168, 0.5); }
 
 .btn--brand {
   padding: 0.5em 0.5em 0.5em 1.5em;
   background: linear-gradient(96deg, var(--cyan-deep) 0%, var(--violet) 100%);
   color: #fff;
   font-weight: 600;
-  box-shadow: 0 14px 40px rgba(0, 174, 228, 0.32);
+  box-shadow: 0 14px 34px rgba(0, 122, 168, 0.28);
 }
-.btn--brand:hover { transform: translateY(-2px); box-shadow: 0 20px 52px rgba(72, 199, 236, 0.45); }
+.btn--brand:hover { transform: translateY(-2px); box-shadow: 0 20px 46px rgba(98, 81, 143, 0.35); }
 
 @media (prefers-reduced-motion: reduce) {
   *,

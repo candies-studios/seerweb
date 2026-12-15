@@ -4,12 +4,15 @@ import {
   About,
   Clients,
   Contact,
+  Editions,
+  FloatingCall,
   Faq,
   Footer,
   Industries,
   Platforms,
   Process,
   Solutions,
+  UpgradeBand,
   Voice,
 } from './components/sections/Sections.jsx'
 
@@ -24,6 +27,8 @@ export default function App() {
         <About />
         <Solutions />
         <Platforms />
+        <Editions />
+        <UpgradeBand />
         <Process />
         <Industries />
         <Voice />
@@ -31,6 +36,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <FloatingCall />
     </>
   )
 }

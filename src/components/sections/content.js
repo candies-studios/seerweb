@@ -93,3 +93,28 @@ export const faqs = [
   ['Which industries do you serve?', 'Manufacturing, Retail, Pharma, FMCG and Service sectors, among others.'],
   ['Where can I find a reliable Tally partner in Navi Mumbai?', 'Seerweb is an authorised 5-Star Certified Tally Partner in Vashi, Navi Mumbai, offering implementation, customisation and support for businesses across industries.'],
 ]
+
+export const editions = [
+  {
+    name: 'TallyPrime Silver',
+    who: 'For a single user',
+    price: 'Partner pricing',
+    features: ['Accounting, GST and inventory', 'Installation and company setup', 'Basic training included'],
+    cta: 'Get best price',
+  },
+  {
+    name: 'TallyPrime Gold',
+    who: 'For growing teams on a LAN',
+    price: 'Partner pricing',
+    popular: true,
+    features: ['Everything in Silver', 'Unlimited users on your network', 'Data migration from Tally ERP 9', 'Team training'],
+    cta: 'Get best price',
+  },
+  {
+    name: 'Server & Cloud',
+    who: 'For multi-branch operations',
+    price: 'Tailored quote',
+    features: ['TallyPrime Server', 'Tally Cloud and TVU licences', 'Custom add-ons and integration', 'AMC with onsite support'],
+    cta: 'Talk to sales',
+  },
+]

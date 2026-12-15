@@ -1,7 +1,91 @@
 import { useState } from 'react'
-import { ArrowRight, platforms } from '../icons.jsx'
-import { asset, clients, faqs, industries, platformInfo, solutions, steps } from './content.js'
+import { ArrowRight, Check, Phone, platforms } from '../icons.jsx'
+import { asset, clients, editions, faqs, industries, platformInfo, solutions, steps } from './content.js'
 import './Sections.css'
+
+const NOT_CONNECTED = 'This preview does not send enquiries yet. Please call +91-22-62466246 or email sales@visionsol.in.'
+
+// Connect these handlers to your form endpoint or CRM; the prototype does not send anything.
+export function QuickEnquiry() {
+  const [note, setNote] = useState('')
+  return (
+    <form className="quick" aria-labelledby="quick-h" onSubmit={(e) => { e.preventDefault(); setNote(NOT_CONNECTED) }}>
+      <p className="quick__tag">Free consultation</p>
+      <h2 className="quick__title" id="quick-h">Get expert advice in one call</h2>
+      <p className="quick__sub">Tell us what you need. A certified consultant will call you back.</p>
+      <label>Your name<input type="text" name="name" autoComplete="name" required /></label>
+      <label>Phone number<input type="tel" name="phone" autoComplete="tel" required /></label>
+      <label>I'm interested in
+        <select name="topic" defaultValue="New TallyPrime licence">
+          <option>New TallyPrime licence</option>
+          <option>Upgrade from Tally ERP 9</option>
+          <option>Customisation &amp; add-ons</option>
+          <option>Spine HRMS / Pucho AI</option>
+          <option>AMC &amp; support</option>
+        </select>
+      </label>
+      <button className="btn btn--brand quick__btn" type="submit">Request a call back</button>
+      <p className="quick__note" role="status">{note || 'No obligation · Onsite in Navi Mumbai or online'}</p>
+    </form>
+  )
+}
+
+export function Editions() {
+  return (
+    <section className="section section--tint" id="editions" aria-labelledby="ed-h">
+      <div className="section__inner reveal">
+        <div className="head-row">
+          <div>
+            <p className="eyebrow">Pricing</p>
+            <h2 className="h2" id="ed-h">Choose the right <em>TallyPrime</em> edition.</h2>
+          </div>
+          <p className="lede">Genuine licences at partner pricing, with setup and support from a 5-Star certified team. Ask us for today's best price.</p>
+        </div>
+        <div className="editions">
+          {editions.map((ed) => (
+            <article className={`edition ${ed.popular ? 'edition--popular' : ''}`} key={ed.name}>
+              {ed.popular && <span className="edition__flag">Most popular</span>}
+              <h3>{ed.name}</h3>
+              <p className="edition__who">{ed.who}</p>
+              <p className="edition__price">{ed.price}</p>
+              <a className={`btn ${ed.popular ? 'btn--brand' : 'btn--light'} edition__cta`} href="#contact">{ed.cta}</a>
+              <ul>
+                {ed.features.map((f) => <li key={f}><Check />{f}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function UpgradeBand() {
+  return (
+    <section className="section section--slim" aria-labelledby="up-h">
+      <div className="section__inner upgrade reveal">
+        <div>
+          <p className="upgrade__tag">Still on Tally ERP 9?</p>
+          <h2 className="upgrade__title" id="up-h">Move to TallyPrime without losing a single entry.</h2>
+          <p className="upgrade__sub">We back up, migrate and verify your data, then train your team on the new screens.</p>
+        </div>
+        <div className="upgrade__actions">
+          <a className="btn btn--light" href="#contact">Plan my upgrade</a>
+          <a className="upgrade__call" href="tel:+912262466246"><Phone />+91-22-62466246</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function FloatingCall() {
+  return (
+    <a className="float-call" href="tel:+912262466246" aria-label="Call Seerweb on +91-22-62466246">
+      <Phone />
+      <span>Talk to an expert</span>
+    </a>
+  )
+}
 
 export function Clients() {
   const loop = [...clients, ...clients]
@@ -218,8 +302,7 @@ export function Contact() {
   const [note, setNote] = useState('')
   const onSubmit = (e) => {
     e.preventDefault()
-    // Connect this to your form endpoint or CRM; the prototype does not send anything.
-    setNote('This preview does not send enquiries yet. Please call or email us.')
+    setNote(NOT_CONNECTED)
   }
   return (
     <section className="section" id="contact" aria-labelledby="contact-h">
@@ -246,7 +329,7 @@ export function Contact() {
             </select>
           </label>
           <label>Message<textarea name="message" rows="3" /></label>
-          <button className="btn btn--light" type="submit">Book a free consultation</button>
+          <button className="btn btn--brand" type="submit">Book a free consultation</button>
           <p className="form__note" role="status">{note}</p>
         </form>
       </div>

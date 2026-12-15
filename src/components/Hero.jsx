@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Globe, platforms } from './icons.jsx'
+import { ArrowRight, Check, Globe, platforms } from './icons.jsx'
 import { asset } from './sections/content.js'
+import { QuickEnquiry } from './sections/Sections.jsx'
+import { useTheme } from '../theme.jsx'
 import './Hero.css'
 
 const stats = [
@@ -8,11 +10,13 @@ const stats = [
   { value: '5★', label: 'Certified Tally partner' },
 ]
 
-const bars = [34, 52, 44, 70, 88]
+const badges = ['5-Star Certified Tally Partner', 'GST-ready deployments', 'Onsite & remote support']
 
 export default function Hero() {
   const videoRef = useRef(null)
   const [ready, setReady] = useState(false)
+  const { theme } = useTheme()
+  const loop = asset(theme === 'dark' ? 'hero-loop-dark.mp4' : 'hero-loop.mp4')
 
   useEffect(() => {
     const video = videoRef.current
@@ -26,7 +30,7 @@ export default function Hero() {
       video.pause()
       setReady(true)
     }
-  }, [])
+  }, [loop])
 
   return (
     <section className="hero">
@@ -34,7 +38,7 @@ export default function Hero() {
         <video
           ref={videoRef}
           className={`hero__video ${ready ? 'is-ready' : ''}`}
-          src={asset('hero-loop.mp4')}
+          src={loop}
           autoPlay
           muted
           loop
@@ -69,22 +73,29 @@ export default function Hero() {
 
           <div className="hero__cta">
             <a className="btn btn--brand hero__go" href="#contact">
-              Book a demo
+              Book a free demo
               <span className="hero__go-dot" aria-hidden="true"><ArrowRight /></span>
             </a>
+            <a className="btn btn--light hero__trial" href="#contact">Start 7-day free trial</a>
+          </div>
 
-            <div className="hero__proof">
-              <div className="hero__faces" aria-hidden="true">
-                <i style={{ '--a': '#48c7ec', '--b': '#9fe3f6' }} />
-                <i style={{ '--a': '#62518f', '--b': '#a797e0' }} />
-                <i style={{ '--a': '#00aee4', '--b': '#62518f' }} />
-                <i style={{ '--a': '#2b2450', '--b': '#7c6bb8' }} />
-              </div>
-              <span className="hero__proof-text">
-                <strong>Trusted across 6 industries</strong>
-                Onsite &amp; remote support
-              </span>
+          <ul className="hero__badges">
+            {badges.map((b) => (
+              <li key={b}><Check />{b}</li>
+            ))}
+          </ul>
+
+          <div className="hero__proof">
+            <div className="hero__faces" aria-hidden="true">
+              <i style={{ '--a': '#48c7ec', '--b': '#9fe3f6' }} />
+              <i style={{ '--a': '#62518f', '--b': '#a797e0' }} />
+              <i style={{ '--a': '#00aee4', '--b': '#62518f' }} />
+              <i style={{ '--a': '#2b2450', '--b': '#7c6bb8' }} />
             </div>
+            <span className="hero__proof-text">
+              <strong>Trusted across 6 industries</strong>
+              Manufacturing, retail, pharma, FMCG, services &amp; education
+            </span>
           </div>
 
           <ul className="hero__stats">
@@ -99,20 +110,8 @@ export default function Hero() {
           </ul>
         </div>
 
-        <aside className="hero__ghost" aria-hidden="true">
-          <div className="ghost__row">
-            <div className="ghost__bars">
-              {bars.map((h, i) => (
-                <span key={i} style={{ height: `${h}%` }} />
-              ))}
-            </div>
-            <p className="ghost__kpi"><strong>5</strong>Enterprise<br />Platforms</p>
-          </div>
-          <h2 className="ghost__title">One Connected Core</h2>
-          <p className="ghost__copy">
-            Finance, people and automation on a single foundation,
-            configured for Indian compliance and supported for good.
-          </p>
+        <aside className="hero__card" aria-labelledby="quick-h">
+          <QuickEnquiry />
         </aside>
       </div>
 
